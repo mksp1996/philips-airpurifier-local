@@ -1,0 +1,57 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Connect Philips air purifier",
+        "description": "Enter the private LAN IPv4 address. No cloud account is required.",
+        "data": {
+          "host": "Local IP address"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Cannot connect via CoAP.",
+      "invalid_host": "Enter a private IPv4 address.",
+      "unsupported": "Unsupported device or firmware."
+    },
+    "abort": {
+      "already_configured": "This device is already configured."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "pm25": {
+        "name": "PM2.5"
+      },
+      "allergen_index": {
+        "name": "Indoor allergen index"
+      },
+      "air_quality_index": {
+        "name": "Air quality index"
+      },
+      "humidity": {
+        "name": "Humidity"
+      },
+      "temperature": {
+        "name": "Temperature"
+      },
+      "prefilter_remaining": {
+        "name": "Prefilter remaining time"
+      },
+      "filter_remaining": {
+        "name": "Filter remaining time"
+      },
+      "carbon_filter_remaining": {
+        "name": "Carbon filter remaining time"
+      },
+      "signal": {
+        "name": "Wi-Fi signal strength"
+      }
+    },
+    "switch": {
+      "child_lock": {
+        "name": "Child lock"
+      }
+    }
+  }
+}

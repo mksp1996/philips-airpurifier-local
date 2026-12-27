@@ -1,0 +1,28 @@
+name: Tests
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python: ['3.12', '3.13', '3.14']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - run: python -m compileall -q custom_components tools
+      - run: python -m unittest discover -s tests -v
+  ha-import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: python -m pip install 'homeassistant==2025.10.4' 'philips-airctrl==1.5.0'
+      - run: python -c "from custom_components.philips_airpurifier_local import config_flow, fan, sensor, switch, diagnostics, coordinator; from philips_airctrl import CoAPClient; assert callable(CoAPClient.get_status)"

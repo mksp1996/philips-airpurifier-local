@@ -1,0 +1,57 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Philips Luftreiniger verbinden",
+        "description": "IP-Adresse im Heimnetz eingeben. Es ist kein Cloud-Konto erforderlich.",
+        "data": {
+          "host": "Lokale IP-Adresse"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Keine CoAP-Verbindung möglich.",
+      "invalid_host": "Bitte eine private IPv4-Adresse eingeben.",
+      "unsupported": "Gerät oder Firmware wird noch nicht unterstützt."
+    },
+    "abort": {
+      "already_configured": "Dieses Gerät ist bereits eingerichtet."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "pm25": {
+        "name": "PM2,5"
+      },
+      "allergen_index": {
+        "name": "Allergenindex"
+      },
+      "air_quality_index": {
+        "name": "Luftqualitätsindex"
+      },
+      "humidity": {
+        "name": "Luftfeuchtigkeit"
+      },
+      "temperature": {
+        "name": "Temperatur"
+      },
+      "prefilter_remaining": {
+        "name": "Vorfilter Restzeit"
+      },
+      "filter_remaining": {
+        "name": "Filter Restzeit"
+      },
+      "carbon_filter_remaining": {
+        "name": "Aktivkohlefilter Restzeit"
+      },
+      "signal": {
+        "name": "WLAN-Signalstärke"
+      }
+    },
+    "switch": {
+      "child_lock": {
+        "name": "Kindersicherung"
+      }
+    }
+  }
+}
